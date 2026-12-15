@@ -5,7 +5,7 @@ import Providers from "./providers";
 export const metadata: Metadata = {
   title: "Sanjay Satish Shekar | Full Stack Developer",
   description:
-    "Sanjay Satish Shekar is a software engineer focused on full-stack systems, cloud platforms, and scalable digital experiences.",
+    "Sanjay Satish Shekar is a software engineer focused on high-performance distributed systems and AI systems.",
 };
 
 export default function RootLayout({

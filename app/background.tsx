@@ -17,7 +17,7 @@ export default function Background() {
           >
             University of Texas at Arlington
           </Link>
-          , where I&apos;m pursuing my Masters degreee in Computer Science. I&apos;ll be
+          , where I&apos;m pursuing my Masters degree in Computer Science. I&apos;ll be
           graduating in May 2024. I come with a strong background in FullStack
           and Cloud based software engineering, and have worked on building
           beautiful and robust software systems &amp; solutions. I have over 5 years

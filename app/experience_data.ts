@@ -1,4 +1,11 @@
-export default [
+export type Job = {
+  company: string;
+  url: string;
+  time: string;
+  position: string;
+};
+
+const jobs: Job[] = [
   {
     company: "Walmart Global Tech",
     url: "https://tech.walmart.com/content/walmart-global-tech/en_us.html",
@@ -23,4 +30,6 @@ export default [
     time: 'July 2018 - July 2022',
     position: 'Software Engineer (Contractor)',
   }
-]
+];
+
+export default jobs;

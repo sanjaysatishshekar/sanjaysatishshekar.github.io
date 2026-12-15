@@ -7,7 +7,7 @@ export default function Providers({
   return (
     <ThemeProvider
       attribute="data-theme"
-      defaultTheme="dark"
+      defaultTheme="light"
       enableSystem={false}
       storageKey="portfolio-theme"
     >

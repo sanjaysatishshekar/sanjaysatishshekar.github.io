@@ -4,12 +4,35 @@ import { useEffect, useState } from "react";
 
 import Link from "next/link";
 import Switch from "./switch";
+import { emailAddress } from "./social";
+import Constellation from "./constellation";
+import Terminal from "./terminal";
 
 export default function Header() {
   const [waveKey, setWaveKey] = useState(0);
 
   useEffect(() => {
     setWaveKey(1);
+  }, []);
+
+  const [activeSection, setActiveSection] = useState("");
+
+  useEffect(() => {
+    const sections = ["about", "experience", "skills", "play"]
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => element !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -20,12 +43,13 @@ export default function Header() {
         </Link>
         <div className="site-nav__right">
           <div className="site-nav__links">
-            <Link href="#about">About</Link>
-            <Link href="#skills">Skills</Link>
-            <Link href="#experience">Experience</Link>
+            <Link href="#about" className={activeSection === "about" ? "is-active" : undefined} aria-current={activeSection === "about" ? "true" : undefined}>About</Link>
+            <Link href="#experience" className={activeSection === "experience" ? "is-active" : undefined} aria-current={activeSection === "experience" ? "true" : undefined}>Experience</Link>
+            <Link href="#skills" className={activeSection === "skills" ? "is-active" : undefined} aria-current={activeSection === "skills" ? "true" : undefined}>Skills</Link>
+            <Link href="#play" className={activeSection === "play" ? "is-active" : undefined} aria-current={activeSection === "play" ? "true" : undefined}>Play</Link>
             <Link
               className="site-nav__contact"
-              href="mailto:sanjaysatishshekar@gmail.com"
+              href={`mailto:${emailAddress}`}
             >
               Contact
             </Link>
@@ -34,6 +58,7 @@ export default function Header() {
         </div>
       </nav>
 
+      <div className="intro__body">
       <div className="intro__content" id="top">
         <p className="eyebrow">Software Engineer · AI Engineer · Cloud · Full-stack</p>
         <h1 className="intro__hello">
@@ -47,10 +72,13 @@ export default function Header() {
           />
         </h1>
         <h2 className="intro__tagline">
-          I&apos;m <span className="name">Sanjay Satish Shekar</span>. I build
-          reliable, thoughtful software systems and digital{" "}
+          I&apos;m <span className="name">Sanjay Satish Shekar</span>.{" "}
+          <span className="intro__tagline-break">I build</span>
+          <br />
+          <span className="nowrap">high-performance</span> distributed systems
+          <br />
           <span className="intro__tagline-end">
-            experiences.
+            and AI systems.
             <img
               className="emoji technologist"
               src="/emojis/technologist.png"
@@ -64,15 +92,24 @@ export default function Header() {
         </p>
         <div className="intro__actions">
           <Link className="button button--primary" href="#experience">
-            View my experience <span aria-hidden="true">↓</span>
+            View my experience <span className="button__arrow button__arrow--down" aria-hidden="true">↓</span>
           </Link>
           <Link
             className="button button--secondary"
-            href="mailto:sanjaysatishshekar@gmail.com"
+            href={`mailto:${emailAddress}`}
           >
-            Let&apos;s connect <span aria-hidden="true">↗</span>
+            Let&apos;s connect <span className="button__arrow" aria-hidden="true">↗</span>
           </Link>
         </div>
+      </div>
+      <div className="intro__visual">
+        <div className="intro__visual-terminal" aria-hidden="true">
+          <Terminal />
+        </div>
+        <div className="intro__visual-constellation">
+          <Constellation />
+        </div>
+      </div>
       </div>
     </header>
   );
