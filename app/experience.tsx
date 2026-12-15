@@ -10,15 +10,17 @@ export default function Experience() {
       </div>
       <div className="section__content">
         <div className="jobs">
-          {Data.map((job: any) => (
+          {Data.map((job) => (
             <div className="job" key={job.company}>
-              <div className="time-place">
-                <div className="job__company">
-                  <Link href={job.url}>{job.company}</Link>
-                </div>
-                <div className="job__time">{job.time.replace(" - ", " — ")}</div>
+              <div className="job__time">
+                {job.time.replace(" - ", " — ")}
               </div>
-              <div className="job__position">{job.position}</div>
+              <div className="job__details">
+                <div className="job__company">
+                  <Link href={job.url} target="_blank" rel="noreferrer">{job.company}</Link>
+                </div>
+                <div className="job__position">{job.position}</div>
+              </div>
             </div>
           ))}
         </div>

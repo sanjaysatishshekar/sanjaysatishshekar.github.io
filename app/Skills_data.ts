@@ -1,11 +1,11 @@
-export default {
+const skillsData = {
   languages: [
     "Java",
     "Python",
     "C/C++",
     "JavaScript (ES6)",
     "TypeScript",
-    "Go lang",
+    "Go",
     "Docker/Kubernetes",
   ],
   frameworks: [
@@ -14,10 +14,10 @@ export default {
     "Django",
     "Next.js",
     "Node.js",
-    "Tensorflow",
+    "TensorFlow",
   ],
   databases: [
-    "SQL/SQlite",
+    "SQL/SQLite",
     "Cassandra",
     "MongoDB",
     "Redis",
@@ -30,6 +30,8 @@ export default {
     "Jenkins",
     "Maven",
     "npm",
-    "Git/Github",
+    "Git/GitHub",
   ],
 };
+
+export default skillsData;

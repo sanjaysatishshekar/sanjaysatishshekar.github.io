@@ -4,6 +4,8 @@ import Skills from "./skills";
 import Experience from "./experience";
 import Footer from "./footer";
 import CursorGlow from "./cursor-glow";
+import TypingTest from "./typing-test";
+import BackToTop from "./back-to-top";
 
 export default function Home() {
   return (
@@ -13,7 +15,9 @@ export default function Home() {
       <Background />
       <Experience />
       <Skills />
+      <TypingTest />
       <Footer />
+      <BackToTop />
     </>
   );
 }
